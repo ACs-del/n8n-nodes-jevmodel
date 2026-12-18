@@ -1,0 +1,45 @@
+{
+  "name": "n8n-nodes-jevmodel",
+  "version": "1.0.0",
+  "description": "Official n8n community node for JevModel (POST /v1/systemone) — fast calibrated choice, score, and yes/no (noul) AI routing across 10 hosted decision models with $0 output token cost.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "jevmodel",
+    "ai-routing",
+    "classification",
+    "guardrails",
+    "system-one",
+    "decision-api"
+  ],
+  "license": "MIT",
+  "homepage": "https://jevmodel.org/jev-n8n/",
+  "author": {
+    "name": "JevModel",
+    "email": "support@jevmodel.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ACs-del/n8n-nodes-jevmodel.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/JevModelApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/JevDecision/JevDecision.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.80.0",
+    "typescript": "^5.8.0"
+  }
+}
