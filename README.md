@@ -1,6 +1,9 @@
 # n8n-nodes-jevmodel
 
-Declarative **n8n community node** for [JevModel](https://jevmodel.org/jev-n8n/) (`POST https://jevmodel.org/v1/systemone`) — run calibrated System One decisions (`choice`, `score`, `noul`) across 11 hosted decision models with **$0 output token billing**.
+[![npm version](https://img.shields.io/npm/v/n8n-nodes-jevmodel)](https://www.npmjs.com/package/n8n-nodes-jevmodel)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://www.npmjs.com/package/n8n-nodes-jevmodel)
+
+Declarative **n8n community node** for [JevModel](https://jevmodel.org/jev-n8n/) (`POST https://jevmodel.org/v1/systemone`), published on npm as [`n8n-nodes-jevmodel`](https://www.npmjs.com/package/n8n-nodes-jevmodel) — run calibrated System One decisions (`choice`, `score`, `noul`) across 11 hosted decision models with **$0 output token billing**.
 
 ## Install in n8n
 1. Open **Settings → Community Nodes** in n8n.
