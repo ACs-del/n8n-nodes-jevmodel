@@ -22,6 +22,8 @@ export class JevDecision implements INodeType {
     ],
     requestDefaults: {
       baseURL: '={{$credentials.baseUrl}}',
+      method: 'POST',
+      url: '/v1/systemone',
       headers: {
         Accept: 'application/json',
         'Content-Type': 'application/json',
@@ -35,9 +37,14 @@ export class JevDecision implements INodeType {
         default: 'jev-latest',
         options: [
           { name: 'Jev 1.14 (jev-latest · 1x · Free & Paid)', value: 'jev-latest' },
+          { name: 'Jev 1.13 (1x · Free & Paid)', value: 'jev-1.13.0' },
+          { name: 'Perplexity Decider v1.2 (1x · Paid)', value: 'perplexity/pplx-decider-v1.2' },
+          { name: 'Drex Max (1.8x · Paid)', value: 'nace-ai/drex-max' },
+          { name: 'Cloudflare Clef 2 (4x · Paid)', value: 'cloudflare/clef-2' },
           { name: 'Jev 1.16 LTSafe (jev-1.16.0 · 1x · Paid)', value: 'jev-1.16.0' },
           { name: 'Microsoft-Decision-1.1 (1.2x · Paid)', value: 'microsoft/microsoft-decision-1.1' },
           { name: 'Liquid d1.3-ultra (1.2x · Paid)', value: 'liquid/d1.3-ultra' },
+          { name: 'Google Gemini Decision 2 (2x · Paid)', value: 'google/gemini-decision-2' },
           { name: 'Google Gemini Decision 1 (2x · Paid)', value: 'google/gemini-decision-1' },
           { name: 'OpenAI GPT-6 Luna Decisions (2x · Paid)', value: 'openai/gpt-6-luna-decisions' },
         ],
@@ -65,25 +72,20 @@ export class JevDecision implements INodeType {
         required: true,
         description: '1 to 8 typed System One questions (choice, score, noul, or box).',
         routing: {
-          send: { type: 'body', property: 'questions', value: '={{JSON.parse($value)}}' },
+          send: { type: 'body', property: 'questions', value: '={{ typeof $value === "string" ? JSON.parse($value) : $value }}' },
         },
       },
       {
         displayName: 'Idempotency Key',
         name: 'idempotencyKey',
         type: 'string',
-        default: '={{$execution.id}}-{{$itemIndex}}',
-        description: 'Optional key preventing duplicate token deductions on workflow retries (24h TTL).',
+        // Scope new defaults by workflow and model. Explicit keys in saved workflows pass through unchanged.
+        default: '={{$workflow.id}}-{{$execution.id}}-{{$itemIndex}}-{{$parameter.model}}',
+        description: 'Reuse the same key and input for a 24-hour replay. Use a different key for each distinct request.',
         routing: {
-          send: { type: 'header', property: 'Idempotency-Key' },
+          request: { headers: { 'Idempotency-Key': '={{$value}}' } },
         },
       },
     ],
-    routing: {
-      request: {
-        method: 'POST',
-        url: '/v1/systemone',
-      },
-    },
   };
 }

@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-jevmodel",
-  "version": "1.0.0",
-  "description": "Official n8n community node for JevModel (POST /v1/systemone) — fast calibrated choice, score, and yes/no (noul) AI routing across 10 hosted decision models with $0 output token cost.",
+  "version": "1.1.0",
+  "description": "Official n8n community node for JevModel (POST /v1/systemone) — fast calibrated choice, score, and yes/no (noul) AI routing across 11 hosted decision models with $0 output token cost.",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -20,11 +20,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ACs-del/n8n-nodes-jevmodel.git"
+    "url": "git+https://github.com/ACs-del/n8n-nodes-jevmodel.git"
   },
-  "main": "index.js",
+  "main": "dist/nodes/JevDecision/JevDecision.node.js",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "prepack": "npm test"
   },
   "files": [
     "dist"
@@ -41,5 +43,9 @@
   "devDependencies": {
     "n8n-workflow": "^1.80.0",
     "typescript": "^5.8.0"
+  },
+  "types": "dist/nodes/JevDecision/JevDecision.node.d.ts",
+  "publishConfig": {
+    "access": "public"
   }
 }
